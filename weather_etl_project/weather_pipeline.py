@@ -3,8 +3,6 @@ import pandas as pd
 import sqlite3
 from datetime import datetime
 
-# --- CONFIGURATION ---
-# Replace 'YOUR_API_KEY' with the actual API key you got from OpenWeatherMap
 API_KEY = '04bba5f54ba72a698444911f5efabbbf' 
 CITIES = ['Kanpur', 'Delhi', 'Mumbai', 'Bangalore', 'Chennai', 'Kolkata']
 DB_FILE = 'weather_data.db'
@@ -20,11 +18,11 @@ def extract_weather_data(api_key, cities):
     base_url = "http://api.openweathermap.org/data/2.5/weather"
     
     for city in cities:
-        # Construct the full API request URL
+        
         params = {
-            'q': f'{city},IN', # Added ',IN' for India to be more specific
+            'q': f'{city},IN', 
             'appid': api_key,
-            'units': 'metric' # Request temperature in Celsius directly
+            'units': 'metric' 
         }
         
         try:
@@ -113,3 +111,4 @@ if __name__ == "__main__":
             load_data_to_db(transformed_df, DB_FILE, TABLE_NAME)
             
     print("\n====== Weather ETL Pipeline Finished ======")
+
